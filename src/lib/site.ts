@@ -18,7 +18,7 @@ export const SITE = {
   },
 };
 
-/** As páginas dos documentos legais, servidas pela API através da Pages Function. */
+/** As páginas dos documentos legais, servidas pela API através do Worker. */
 export const LEGAL_LINKS = {
   terms: '/legal/terms',
   privacy: '/legal/privacy',

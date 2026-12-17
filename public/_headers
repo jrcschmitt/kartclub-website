@@ -1,5 +1,5 @@
-# Cabeçalhos das páginas estáticas (não valem para a Pages Function de /legal/*, que
-# repassa os da API, inclusive a CSP dela).
+# Cabeçalhos das páginas estáticas (não valem para o Worker de /legal/*, que repassa os
+# da API, inclusive a CSP dela).
 /*
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff

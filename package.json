@@ -10,12 +10,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "preview:pages": "astro build && wrangler pages dev dist",
-    "typecheck": "astro check && tsc -p functions",
+    "typecheck": "astro check && tsc -p worker",
     "format": "prettier --write .",
     "lint": "eslint . --fix",
     "test": "vitest run",
-    "test:cov": "vitest run --coverage"
+    "test:cov": "vitest run --coverage",
+    "preview:worker": "astro build && wrangler dev --port 8788",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

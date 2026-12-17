@@ -6,7 +6,7 @@ coverage/
 # dependências
 node_modules/
 
-# Cloudflare (wrangler pages dev)
+# Cloudflare (wrangler dev)
 .wrangler/
 .dev.vars
 

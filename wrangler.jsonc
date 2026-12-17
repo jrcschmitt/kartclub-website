@@ -1,0 +1,18 @@
+// O site no Cloudflare Workers, com os arquivos estáticos do Astro (`dist`).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kartclub-website",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Só os documentos legais passam pelo Worker; o resto sai direto dos arquivos.
+    "run_worker_first": ["/legal/*"],
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+  },
+  // A API_URL é configurada no painel (Settings → Variables and Secrets): o deploy não a apaga.
+  "keep_vars": true,
+  "observability": { "enabled": true },
+}

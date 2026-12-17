@@ -3,12 +3,12 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     globals: true,
-    include: ['src/**/*.test.ts', 'functions/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'worker/**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      // A lógica do site: a Pages Function das páginas legais e os utilitários. Os
+      // A lógica do site: o Worker das páginas legais e os utilitários. Os
       // componentes de página são texto e marcação, conferidos pelo build e pelo `check`.
-      include: ['src/server/**/*.ts', 'src/lib/**/*.ts', 'functions/**/*.ts'],
+      include: ['src/server/**/*.ts', 'src/lib/**/*.ts', 'worker/**/*.ts'],
       exclude: ['**/*.test.ts'],
       thresholds: {
         perFile: true,

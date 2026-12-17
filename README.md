@@ -2,7 +2,7 @@
 
 O site público do KartClub: a landing page do app, as páginas de suporte e de exclusão de conta, e os Termos de Uso e a Política de Privacidade no domínio do site.
 
-Astro 7 com componentes React + TypeScript, gerado como **site estático** e publicado no **Cloudflare Pages**. Os documentos legais **não** ficam aqui: quem os guarda e versiona é o backend (`../kartclub-backend`, módulo `legal`), e uma Pages Function os repassa (ver [Termos e Política](#termos-de-uso-e-política-de-privacidade)).
+Astro 7 com componentes React + TypeScript, gerado como **site estático** e publicado no **Cloudflare Workers** com arquivos estáticos (o sucessor do Cloudflare Pages, que é como a Cloudflare cria os projetos novos). Os documentos legais **não** ficam aqui: quem os guarda e versiona é o backend (`../kartclub-backend`, módulo `legal`), e o Worker os repassa (ver [Termos e Política](#termos-de-uso-e-política-de-privacidade)).
 
 ## Páginas
 
@@ -26,9 +26,10 @@ Também são gerados o `sitemap-index.xml`, o `robots.txt` e a imagem de prévia
 
 ```bash
 yarn install
-yarn dev               # servidor de desenvolvimento (http://localhost:4321) — sem a Function de /legal
+yarn dev               # servidor de desenvolvimento (http://localhost:4321) — sem o Worker de /legal
 yarn build             # gera o site em dist/
-yarn preview:pages     # build + wrangler pages dev: o site com a Function, como no Pages (http://localhost:8788)
+yarn preview:worker    # build + wrangler dev: o site com o Worker, como na Cloudflare (http://localhost:8788)
+yarn deploy            # build + wrangler deploy (publicação manual; o normal é o deploy pelo git)
 yarn format            # Prettier
 yarn lint              # ESLint
 yarn typecheck         # astro check + tsc das Functions
@@ -37,37 +38,46 @@ yarn test:cov          # com cobertura (mínimo de 80% por arquivo)
 node scripts/og-image.mjs   # gera de novo a public/og-image.png
 ```
 
-O `yarn dev` não roda as Pages Functions: os links de `/legal/*` dão 404 nele. Para testá-los, use o `yarn preview:pages` com a API no ar e um `.dev.vars` (copie o `.dev.vars.example`).
+O `yarn dev` não roda o Worker: os links de `/legal/*` dão 404 nele. Para testá-los, use o `yarn preview:worker` com a API no ar e um `.dev.vars` (copie o `.dev.vars.example`).
 
 ## Termos de Uso e Política de Privacidade
 
 Os documentos são versionados no banco do backend, junto com os aceites dos usuários, e publicados com o `yarn legal:publish` de lá. Copiá-los para o site criaria uma segunda fonte, que poderia divergir da versão aceita no app.
 
-A Pages Function `functions/legal/[[path]].ts` (a lógica fica em `src/server/legalProxy.ts`) atende `/legal/*`:
+O Worker `worker/index.ts` (a lógica fica em `src/server/legalProxy.ts`) atende só `/legal/*` — o `run_worker_first` do `wrangler.jsonc`; o resto do site sai direto dos arquivos estáticos, sem passar por ele:
 
 - Só repassa os caminhos de documento (`/legal/terms`, `/legal/privacy` e `/legal/<doc>/versions/<n>`), com `GET` e `HEAD`. Qualquer outro caminho sob `/legal`, como as rotas autenticadas `/legal/pending` e `/legal/accept`, cai na 404 do site, e outros métodos recebem 405.
 - A página vem da `API_URL` com os cabeçalhos dela (`Content-Type`, a CSP e o `Cache-Control`); cookies e cabeçalhos do servidor ficam de fora.
 - A borda da Cloudflare guarda a resposta por 5 min (404 por 1 min). Uma versão publicada aparece no site em até 5 min, ou na hora com um purge do cache.
 - Se a API não responder (rede ou 5xx), a resposta é 502, sem cache. Sem a `API_URL` configurada, é 503.
 
-## Publicação (Cloudflare Pages)
+## Publicação (Cloudflare Workers)
 
-1. **Workers & Pages → Create → Pages → Connect to Git**, com o repositório `kartclub-website` e o branch de produção `main`.
+A configuração fica no `wrangler.jsonc`: o Worker `kartclub-website`, os arquivos da pasta `dist` e a 404 do site para o que não existir.
+
+1. **Workers & Pages → Create application → From Git Repository → Connect GitHub**, e escolha o repositório `kartclub-website`.
 2. Build:
-   - Framework preset: **Astro**
+   - Branch de produção: `main`
    - Build command: `yarn build`
-   - Output directory: `dist`
-3. Variáveis de ambiente (Production e Preview):
+   - Deploy command: `npx wrangler deploy`
+3. **Build variables** (usadas pelo `yarn build`):
 
-   | Variável       | Uso                                                   | Exemplo                    |
-   | -------------- | ----------------------------------------------------- | -------------------------- |
-   | `NODE_VERSION` | Versão do Node no build                               | `22`                       |
-   | `SITE_URL`     | Endereço público: canonical, sitemap, robots e `og:*` | `https://kartclub.app`     |
-   | `API_URL`      | A API de onde vêm os documentos legais (Function)     | `https://api.kartclub.app` |
+   | Variável       | Uso                                                   | Exemplo                |
+   | -------------- | ----------------------------------------------------- | ---------------------- |
+   | `NODE_VERSION` | Versão do Node no build                               | `22`                   |
+   | `SITE_URL`     | Endereço público: canonical, sitemap, robots e `og:*` | `https://kartclub.app` |
 
-4. **Custom domains**: aponte o domínio do site para o projeto.
+4. Depois do primeiro deploy, em **Settings → Variables and Secrets** do Worker (variável de execução, usada pelo Worker):
 
-Cada PR ganha uma prévia com URL própria. A CSP e os demais cabeçalhos das páginas estáticas ficam em `public/_headers`; eles não se aplicam às respostas da Function, que levam os da API.
+   | Variável  | Uso                                    | Exemplo                    |
+   | --------- | -------------------------------------- | -------------------------- |
+   | `API_URL` | A API de onde vêm os documentos legais | `https://api.kartclub.app` |
+
+   O `keep_vars` do `wrangler.jsonc` impede que um deploy apague a variável do painel. Sem ela, `/legal/*` responde 503.
+
+5. **Settings → Domains & Routes → Add → Custom domain**, com o domínio do site.
+
+Cada push no `main` publica; os outros branches ganham uma versão de prévia. A CSP e os demais cabeçalhos das páginas estáticas ficam em `public/_headers`; eles não se aplicam às respostas do Worker, que levam os da API.
 
 ## Pendências antes do lançamento
 

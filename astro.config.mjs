@@ -4,13 +4,13 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 // O endereço público do site: canonical, sitemap e as tags og:*. Na Cloudflare, vem da
-// variável SITE_URL do projeto do Pages.
+// variável de build SITE_URL do Worker.
 const site = process.env.SITE_URL ?? 'https://kartclub.app';
 
 export default defineConfig({
   site,
-  // Saída estática: o Pages serve a pasta `dist`. As páginas legais não são geradas aqui —
-  // vêm da API pela Pages Function em `functions/legal`.
+  // Saída estática: o Worker serve a pasta `dist` (wrangler.jsonc). As páginas legais não
+  // são geradas aqui — vêm da API pelo Worker em `worker/`.
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },

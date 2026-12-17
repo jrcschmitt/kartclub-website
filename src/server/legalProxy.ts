@@ -43,7 +43,7 @@ function textResponse(status: number, text: string, headers?: HeadersInit) {
 }
 
 export interface LegalProxyOptions {
-  /** A API (`API_URL` do projeto do Pages). */
+  /** A API (`API_URL` do Worker). */
   apiUrl: string | undefined;
   /** Segue para o site estático (a 404 dele), quando o caminho não é de um documento. */
   next: () => Promise<Response>;
