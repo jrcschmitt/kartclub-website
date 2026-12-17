@@ -15,7 +15,7 @@ Astro 7 com componentes React + TypeScript, gerado como **site estático** e pub
 | `/legal/<doc>/versions/<n>`      | As versões do histórico, vindas da API                                                                         |
 | `/404`                           | Página não encontrada                                                                                          |
 
-Também são gerados o `sitemap-index.xml`, o `robots.txt` e a imagem de prévia dos links (`public/og-image.png`).
+Também são gerados o `sitemap-index.xml`, o `robots.txt` e a imagem de prévia dos links (`public/og-image.png`). Os ícones (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` e o `site.webmanifest`) saem do ícone do app, em `assets-src/site-icon.png`, pelo `scripts/icons.mjs`.
 
 ## Requisitos
 
@@ -37,6 +37,7 @@ yarn typecheck         # astro check + tsc das Functions
 yarn test              # Vitest
 yarn test:cov          # com cobertura (mínimo de 80% por arquivo)
 node scripts/og-image.mjs   # gera de novo a public/og-image.png
+node scripts/icons.mjs      # gera de novo os ícones (favicon, apple-touch, manifest) do assets-src/site-icon.png
 ```
 
 O `yarn dev` não roda o Worker: os links de `/legal/*` dão 404 nele. Para testá-los, use o `yarn preview:worker` com a API no ar e um `.dev.vars` (copie o `.dev.vars.example`).

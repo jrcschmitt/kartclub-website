@@ -19,7 +19,7 @@ Todo comando exige Node 22.23.4+ (`nvm use`). O script é `typecheck`, não `che
 - **Dados do site** em `src/lib/site.ts` (`SITE`, `LEGAL_LINKS`, `storeLinks`, `mailto`). O que ainda não existe fica nulo, e a página se adapta (lojas "Em breve", sem e-mail).
 - **Documentos legais**: nunca copie o texto para cá. O Worker (`worker/index.ts`, configurado no `wrangler.jsonc`) recebe só `/legal/*` (`run_worker_first`) e repassa os caminhos de documento à `API_URL` (lógica e regras em `src/server/legalProxy.ts`, testada sem a Cloudflare); o resto do site sai direto dos arquivos estáticos. Não é Cloudflare Pages: a Cloudflare passou a criar os projetos novos como Workers com arquivos estáticos.
 - **Visual**: as cores e fontes do app no tema escuro, como variáveis CSS em `src/styles/global.css` (`--primary` `#DD4027`, `--background` preto, `--surface` `#161719`; Krona One nos títulos, Inter no texto, ambas servidas pelo próprio site — nada de fonte ou script de terceiros). Use as variáveis, sem cores soltas. Ícones são os SVGs do app (`src/assets/icons`, com `currentColor`), importados com `?raw`.
-- **Imagens** em `src/assets/images`, sempre com o `<Image>` do `astro:assets` (WebP, com `densities`). A prévia dos links (`public/og-image.png`) sai do `scripts/og-image.mjs`.
+- **Imagens** em `src/assets/images`, sempre com o `<Image>` do `astro:assets` (WebP, com `densities`). A prévia dos links (`public/og-image.png`) sai do `scripts/og-image.mjs`, e os ícones da aba, do iOS e do manifest saem do `assets-src/site-icon.png` pelo `scripts/icons.mjs` — não edite os de `public/` à mão.
 
 ## Convenções
 
