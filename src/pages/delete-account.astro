@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { LEGAL_LINKS, SITE, mailto } from '../lib/site';
+
+// O que acontece ao excluir, como o app faz (ver "Excluir conta" no CLAUDE.md do app).
+const consequences = [
+  'O seu perfil (foto, apelido, data de nascimento, nível) é apagado. Nas corridas que já aconteceram, o seu nome aparece como "Usuário desativado".',
+  'Todas as suas fotos são apagadas: perfil, capas, fotos do mural e do chat e relatórios de corrida.',
+  'As suas mensagens no mural e no chat ficam como "Mensagem apagada".',
+  'As corridas por acontecer que você organiza são canceladas, e os grupos que você criou são excluídos.',
+  'Você sai das corridas por acontecer e dos grupos de que participa.',
+];
+---
+
+<Layout
+  title="Excluir conta"
+  description="Como excluir a sua conta do KartClub App e o que acontece com os seus dados."
+>
+  <article class="container page">
+    <p class="eyebrow">Conta</p>
+    <h1>Excluir a sua conta do KartClub App</h1>
+
+    <section>
+      <h2>Pelo app</h2>
+      <ol>
+        <li>Abra o KartClub App e entre na sua conta.</li>
+        <li>
+          Toque em <strong>Perfil</strong>, na barra de baixo.
+        </li>
+        <li>
+          Toque em <strong>Meus dados</strong>.
+        </li>
+        <li>
+          No fim da tela, toque em <strong>Excluir conta</strong>.
+        </li>
+        <li>
+          Confirme que é você: com a sua senha ou, se você entra com Google,
+          Facebook ou Apple, com o código que enviamos para o seu e-mail.
+        </li>
+        <li>
+          Toque em <strong>Excluir conta</strong> e confirme.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Sem acesso ao app</h2>
+      {SITE.privacyEmail ? (
+        <p>
+          Escreva para{' '}
+          <a href={mailto(SITE.privacyEmail, 'Excluir minha conta')}>
+            {SITE.privacyEmail}
+          </a>{' '}
+          a partir do e-mail da sua conta, pedindo a exclusão. Poderemos pedir
+          informações para confirmar que a conta é sua.
+        </p>
+      ) : (
+        <p>
+          Fale com a gente pela página de <a href="/support">suporte</a>, a
+          partir do e-mail da sua conta, pedindo a exclusão.
+        </p>
+      )}
+    </section>
+
+    <section>
+      <h2>O que acontece</h2>
+      <p class="warning">
+        A exclusão é <strong>irreversível</strong>.
+      </p>
+      <ul>
+        {consequences.map(item => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <p>
+        Alguns registros podem ser guardados pelo prazo exigido em lei, como
+        explica a <a href={LEGAL_LINKS.privacy}>Política de Privacidade</a>.
+      </p>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .page {
+    max-width: 760px;
+    padding-top: 64px;
+    padding-bottom: 96px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 40px;
+  }
+
+  section + section {
+    margin-top: 40px;
+  }
+
+  h2 {
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  p,
+  li {
+    color: var(--text-soft);
+  }
+
+  ol,
+  ul {
+    padding-left: 22px;
+    margin: 0 0 16px;
+  }
+
+  li + li {
+    margin-top: 8px;
+  }
+
+  strong {
+    color: var(--text);
+  }
+
+  .warning {
+    background: var(--primary-soft);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+</style>

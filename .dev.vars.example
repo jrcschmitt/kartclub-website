@@ -1,0 +1,3 @@
+# Variáveis da Pages Function no `yarn preview:pages` (copie para .dev.vars).
+# A API de onde vêm os Termos de Uso e a Política de Privacidade.
+API_URL=http://localhost:3001

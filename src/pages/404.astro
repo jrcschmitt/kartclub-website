@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Página não encontrada" noindex>
+  <div class="container page">
+    <p class="eyebrow">404</p>
+    <h1>Saiu da pista.</h1>
+    <p>A página que você procura não existe ou mudou de lugar.</p>
+    <a class="back" href="/">
+      Voltar para o início
+    </a>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    padding-top: 120px;
+    padding-bottom: 160px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: var(--text-soft);
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 32px;
+    background: var(--primary);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+  }
+</style>

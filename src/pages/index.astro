@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets';
+import onboardingCreate from '../assets/images/onboarding-create.jpg';
+import onboardingFriends from '../assets/images/onboarding-friends.jpg';
+import onboardingRaces from '../assets/images/onboarding-races.jpg';
+import zebra from '../assets/images/zebra-curve.png';
+import Faq from '../components/Faq';
+import Features from '../components/Features';
+import Steps from '../components/Steps';
+import StoreButtons from '../components/StoreButtons';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <section class="hero">
+    <Image
+      class="zebra"
+      src={zebra}
+      alt=""
+      width={156}
+      densities={[1, 2, 3]}
+      loading="eager"
+      aria-hidden="true"
+    />
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">A rede dos pilotos de kart</p>
+        <h1>Crie ou participe de uma rede de pilotos.</h1>
+        <p class="hero-lead">
+          Encontre quem corre perto de você, reúna sua turma em grupos e
+          organize corridas de kart, do convite ao pódio.
+        </p>
+        <StoreButtons />
+      </div>
+      <div class="hero-photos" aria-hidden="true">
+        <Image
+          class="photo photo-back"
+          src={onboardingFriends}
+          alt=""
+          width={260}
+          densities={[1, 2]}
+          loading="eager"
+        />
+        <Image
+          class="photo photo-front"
+          src={onboardingCreate}
+          alt=""
+          width={300}
+          densities={[1, 2]}
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <p class="eyebrow">Funcionalidades</p>
+      <h2 class="section-title">Da largada ao pódio</h2>
+      <p class="section-lead">
+        Tudo o que uma corrida entre amigos precisa, sem planilha e sem grupo de
+        mensagem perdido.
+      </p>
+      <Features />
+    </div>
+  </section>
+
+  <section class="section how" id="how-it-works">
+    <div class="container how-inner">
+      <div>
+        <p class="eyebrow">Como funciona</p>
+        <h2 class="section-title">Três passos até a pista</h2>
+        <Steps />
+      </div>
+      <Image
+        class="how-photo"
+        src={onboardingRaces}
+        alt="Karts alinhados na pista"
+        width={420}
+        densities={[1, 2]}
+      />
+    </div>
+  </section>
+
+  <section class="section" id="safety">
+    <div class="container safety">
+      <p class="eyebrow">Comunidade</p>
+      <h2 class="section-title">Uma pista segura para todos</h2>
+      <p class="section-lead">
+        O KartClub App é para maiores de 18 anos. Você pode bloquear ou
+        denunciar quem não respeitar os outros pilotos, e as denúncias são
+        analisadas pela nossa equipe.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <p class="eyebrow">Perguntas frequentes</p>
+      <h2 class="section-title">Ficou alguma dúvida?</h2>
+      <Faq />
+    </div>
+  </section>
+
+  <section class="section download" id="download">
+    <div class="container download-inner">
+      <h2 class="section-title">
+        Baixe o app e organize suas corridas de kart!
+      </h2>
+      <p class="section-lead">Disponível para iPhone e Android.</p>
+      <StoreButtons />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 0 24px;
+  }
+
+  .zebra {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 48px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 20px;
+  }
+
+  .hero-lead {
+    color: var(--text-soft);
+    font-size: 19px;
+    margin-bottom: 32px;
+    max-width: 520px;
+  }
+
+  .hero-photos {
+    position: relative;
+    height: 520px;
+  }
+
+  .photo {
+    position: absolute;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  .photo-back {
+    width: 260px;
+    height: 360px;
+    top: 0;
+    right: 0;
+    opacity: 0.5;
+  }
+
+  .photo-front {
+    width: 300px;
+    height: 420px;
+    bottom: 0;
+    left: 0;
+    border: 1px solid var(--border);
+  }
+
+  .how {
+    background: var(--surface);
+  }
+
+  .how-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .how-photo {
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+  }
+
+  .safety {
+    border-left: 3px solid var(--primary);
+    padding-left: 32px;
+  }
+
+  .download {
+    background: linear-gradient(180deg, var(--background), var(--primary-soft));
+  }
+
+  .download-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .download-inner :global(ul) {
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .hero-inner,
+    .how-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-photos {
+      height: 380px;
+      max-width: 420px;
+    }
+
+    .photo-back {
+      width: 200px;
+      height: 280px;
+    }
+
+    .photo-front {
+      width: 230px;
+      height: 320px;
+    }
+
+    .how-photo {
+      max-height: 320px;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+  }
+</style>

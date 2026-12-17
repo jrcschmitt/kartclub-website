@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { LEGAL_LINKS, SITE, mailto } from '../lib/site';
+---
+
+<Layout
+  title="Suporte"
+  description="Fale com a equipe do KartClub App: dúvidas, problemas no app, denúncias e privacidade."
+>
+  <article class="container page">
+    <p class="eyebrow">Suporte</p>
+    <h1>Como podemos ajudar?</h1>
+
+    <section>
+      <h2>Fale com a gente</h2>
+      {SITE.supportEmail ? (
+        <p>
+          Escreva para{' '}
+          <a href={mailto(SITE.supportEmail, 'Suporte KartClub App')}>
+            {SITE.supportEmail}
+          </a>{' '}
+          contando o que aconteceu. Se for um problema no app, diga o modelo do
+          celular e, se puder, mande um print da tela.
+        </p>
+      ) : (
+        <p>O canal de atendimento será publicado aqui em breve.</p>
+      )}
+    </section>
+
+    <section>
+      <h2>Denúncias</h2>
+      <p>
+        Para denunciar um usuário, abra o perfil dele no app, toque nos três
+        pontos e escolha <strong>Denunciar</strong>. A pessoa não fica sabendo.
+        Você também pode bloqueá-la pelo mesmo menu.
+      </p>
+    </section>
+
+    <section>
+      <h2>Privacidade e seus dados</h2>
+      <p>
+        Como tratamos os seus dados e como exercer os seus direitos estão na{' '}
+        <a href={LEGAL_LINKS.privacy}>Política de Privacidade</a>.
+        {SITE.privacyEmail && (
+          <>
+            {' '}
+            O canal de privacidade é{' '}
+            <a href={mailto(SITE.privacyEmail)}>{SITE.privacyEmail}</a>.
+          </>
+        )}
+      </p>
+    </section>
+
+    <section>
+      <h2>Excluir a conta</h2>
+      <p>
+        Veja o passo a passo em <a href="/delete-account">Excluir conta</a>.
+      </p>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .page {
+    max-width: 760px;
+    padding-top: 64px;
+    padding-bottom: 96px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 40px;
+  }
+
+  section + section {
+    margin-top: 40px;
+  }
+
+  h2 {
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: var(--text-soft);
+  }
+
+  strong {
+    color: var(--text);
+  }
+</style>

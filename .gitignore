@@ -1,0 +1,20 @@
+# build
+dist/
+.astro/
+coverage/
+
+# dependências
+node_modules/
+
+# Cloudflare (wrangler pages dev)
+.wrangler/
+.dev.vars
+
+# ambiente
+.env
+.env.*
+!.env.example
+
+# sistema
+.DS_Store
+*.log

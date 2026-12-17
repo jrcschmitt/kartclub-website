@@ -1,0 +1,41 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.button {
+  display: flex;
+  flex-direction: column;
+  min-width: 168px;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--background);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.button:hover {
+  background: var(--text-soft);
+}
+
+.soon,
+.soon:hover {
+  background: var(--surface);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  cursor: default;
+}
+
+.caption {
+  font-size: 12px;
+}
+
+.label {
+  font-size: 20px;
+  font-weight: 700;
+}
