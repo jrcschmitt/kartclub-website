@@ -20,7 +20,7 @@ Também são gerados o `sitemap-index.xml`, o `robots.txt` e a imagem de prévia
 ## Requisitos
 
 - **Node 22.23.4 ou mais novo** (`nvm use`, pelo `.nvmrc`): o Astro 7.4+ e a integração React exigem.
-- Yarn 1.
+- Yarn 1 (`packageManager` no `package.json`). Sem esse campo, a Cloudflare usa o Yarn 4, que tenta migrar o `yarn.lock` e falha no build.
 
 ## Comandos
 
