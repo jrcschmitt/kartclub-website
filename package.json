@@ -45,5 +45,8 @@
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "wrangler": "^4.175.0"
+  },
+  "resolutions": {
+    "sharp": "0.35.6"
   }
 }

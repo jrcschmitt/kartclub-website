@@ -21,6 +21,7 @@ Também são gerados o `sitemap-index.xml`, o `robots.txt` e a imagem de prévia
 
 - **Node 22.23.4 ou mais novo** (`nvm use`, pelo `.nvmrc`): o Astro 7.4+ e a integração React exigem.
 - Yarn 1 (`packageManager` no `package.json`). Sem esse campo, a Cloudflare usa o Yarn 4, que tenta migrar o `yarn.lock` e falha no build.
+- Uma versão só do `sharp` (`resolutions` no `package.json`): o `miniflare`, do `wrangler`, fixa outra, e com duas o Yarn 1 instalava no Linux da Cloudflare o binário da versão errada — o Astro não otimizava as imagens e o build falhava. Ao atualizar o `wrangler` ou o Astro, acompanhe a versão.
 
 ## Comandos
 
