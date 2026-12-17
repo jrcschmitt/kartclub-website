@@ -14,5 +14,12 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [react(), sitemap()],
+  // Os scripts saem como arquivos em /_astro, nunca inline: a CSP do site (public/_headers)
+  // só aceita scripts do próprio domínio (`script-src 'self'`).
+  vite: { build: { assetsInlineLimit: 0 } },
+  integrations: [
+    react(),
+    // As páginas de convite são servidas pelo Worker em /race/* e /group/*: fora da busca.
+    sitemap({ filter: page => !page.includes('/invite/') }),
+  ],
 });

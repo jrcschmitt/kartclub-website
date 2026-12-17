@@ -32,6 +32,15 @@ describe('site Worker', () => {
     expect(assets).not.toHaveBeenCalled();
   });
 
+  it('serves the invite page from the static files', async () => {
+    const { response, assets } = call('/race/ABCD2345');
+
+    await response;
+    expect(assets).toHaveBeenCalledWith(
+      expect.objectContaining({ url: 'https://kartclub.app/invite/race' }),
+    );
+  });
+
   it('hands other paths to the static files', async () => {
     const { response, assets } = call(
       '/legal/pending',

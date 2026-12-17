@@ -1,0 +1,140 @@
+---
+import StoreButtons from '../../components/StoreButtons';
+import Layout from '../../layouts/Layout.astro';
+import {
+  APP_SCHEME,
+  INVITE_KINDS,
+  INVITE_TEXTS,
+  type InviteKind,
+} from '../../lib/invite';
+
+// Uma página por tipo (`/invite/race`, `/invite/group`). O Worker a serve em
+// `/race/<código>` e `/group/<código>`, e o script abaixo lê o código do endereço.
+export function getStaticPaths() {
+  return INVITE_KINDS.map(kind => ({ params: { kind } }));
+}
+
+const kind = Astro.params.kind as InviteKind;
+const texts = INVITE_TEXTS[kind];
+---
+
+<Layout title={texts.title} description={texts.description} noindex>
+  <div class="container page" data-invite={kind}>
+    <p class="eyebrow">Convite</p>
+    <h1>{texts.heading}</h1>
+    <p class="lead">{texts.description}</p>
+
+    <div class="code" hidden>
+      <span>Código do convite</span>
+      <strong data-invite-code></strong>
+    </div>
+
+    <a class="open" href={`${APP_SCHEME}://`} data-invite-open>
+      Abrir no app
+    </a>
+
+    <section class="download">
+      <h2>Ainda não tem o app?</h2>
+      <p>
+        Baixe o KartClub App, crie a sua conta e abra o link do convite de novo.
+      </p>
+      <StoreButtons />
+    </section>
+  </div>
+</Layout>
+
+<script>
+  import { appInviteLink, parseInvitePath } from '../../lib/invite';
+
+  const invite = parseInvitePath(window.location.pathname);
+  if (invite) {
+    const code = document.querySelector<HTMLElement>('[data-invite-code]');
+    const open =
+      document.querySelector<HTMLAnchorElement>('[data-invite-open]');
+    if (code) {
+      code.textContent = invite.code;
+      code.parentElement?.removeAttribute('hidden');
+    }
+    if (open) {
+      open.href = appInviteLink(invite);
+    }
+  }
+</script>
+
+<style>
+  .page {
+    max-width: 640px;
+    padding-top: 80px;
+    padding-bottom: 120px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    margin-bottom: 16px;
+  }
+
+  .lead {
+    color: var(--text-soft);
+    font-size: 18px;
+  }
+
+  .code {
+    display: inline-grid;
+    gap: 6px;
+    margin-top: 32px;
+    padding: 16px 28px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--primary-soft);
+  }
+
+  .code[hidden] {
+    display: none;
+  }
+
+  .code span {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .code strong {
+    font-size: 28px;
+    letter-spacing: 0.12em;
+    color: var(--text);
+  }
+
+  .open {
+    display: block;
+    width: fit-content;
+    margin: 32px auto 0;
+    background: var(--primary);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+  }
+
+  .download {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .download h2 {
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .download p {
+    color: var(--text-soft);
+    margin-bottom: 24px;
+  }
+
+  .download :global(ul) {
+    justify-content: center;
+  }
+</style>

@@ -7,8 +7,8 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // Só os documentos legais passam pelo Worker; o resto sai direto dos arquivos.
-    "run_worker_first": ["/legal/*"],
+    // Só os convites e os documentos legais passam pelo Worker; o resto sai direto dos arquivos.
+    "run_worker_first": ["/legal/*", "/race/*", "/group/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
   },

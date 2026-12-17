@@ -6,14 +6,17 @@ Astro 7 com componentes React + TypeScript, gerado como **site estático** e pub
 
 ## Páginas
 
-| Caminho                          | O que é                                                                                                        |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `/`                              | Landing page: o app, as funcionalidades, como funciona, comunidade, perguntas frequentes e os botões das lojas |
-| `/support`                       | Contato, denúncias, privacidade (a URL de suporte da App Store)                                                |
-| `/delete-account`                | Como excluir a conta e o que acontece (a URL exigida pelo Google Play)                                         |
-| `/legal/terms`, `/legal/privacy` | Os documentos vigentes, vindos da API                                                                          |
-| `/legal/<doc>/versions/<n>`      | As versões do histórico, vindas da API                                                                         |
-| `/404`                           | Página não encontrada                                                                                          |
+| Caminho                             | O que é                                                                                                        |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `/`                                 | Landing page: o app, as funcionalidades, como funciona, comunidade, perguntas frequentes e os botões das lojas |
+| `/support`                          | Contato, denúncias, privacidade (a URL de suporte da App Store)                                                |
+| `/delete-account`                   | Como excluir a conta e o que acontece (a URL exigida pelo Google Play)                                         |
+| `/legal/terms`, `/legal/privacy`    | Os documentos vigentes, vindos da API                                                                          |
+| `/legal/<doc>/versions/<n>`         | As versões do histórico, vindas da API                                                                         |
+| `/race/<código>`, `/group/<código>` | O convite de uma corrida ou de um grupo, compartilhado pelo app: o código, o "Abrir no app" e as lojas         |
+| `/404`                              | Página não encontrada                                                                                          |
+
+As páginas de convite são `src/pages/invite/[kind].astro` (`/invite/race` e `/invite/group`, fora do sitemap e com `noindex`), que o Worker serve nos caminhos do convite — o código (8 caracteres do backend) é validado em `src/lib/invite.ts`, e um código inválido cai na 404. O "Abrir no app" usa o esquema `com.kartclub.app://race/<código>` (ou `group`), lido pelo script da página. **O app ainda não abre o convite** (próxima etapa, com a rota do backend que resolve o código, os App Links do Android pelo `/.well-known/assetlinks.json` e, com a conta da Apple, os Universal Links do iOS).
 
 Também são gerados o `sitemap-index.xml`, o `robots.txt` e a imagem de prévia dos links (`public/og-image.png`). Os ícones (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` e o `site.webmanifest`) saem do ícone do app, em `assets-src/site-icon.png`, pelo `scripts/icons.mjs`.
 
