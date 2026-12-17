@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-O site público do KartClub (landing page, suporte, exclusão de conta e os documentos legais no domínio do site). Astro 7 + React 19 + TypeScript estrito, estático, no Cloudflare Workers (arquivos estáticos + um Worker para `/legal/*` e os convites). Repositórios irmãos: `../kartclub-app` (o app, de onde vêm as cores, as fontes, a logo e as imagens) e `../kartclub-backend` (a API, dona dos Termos e da Política).
+O site público do KartClub (landing page, suporte, exclusão de conta e os documentos legais no domínio do site). Astro 7 + React 19 + TypeScript estrito, estático, no Cloudflare Workers (arquivos estáticos + um Worker para `/legal/*` e os convites). Repositórios irmãos: `../kartclub-app` (o app, de onde vêm as cores, as fontes, a logo e as imagens) e `../kartclub-backend` (o monorepo do backend: a API, dona dos Termos e da Política, é o `apps/api`).
 
 ## Obrigatório a cada implementação
 

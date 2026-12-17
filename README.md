@@ -2,7 +2,7 @@
 
 O site público do KartClub: a landing page do app, as páginas de suporte e de exclusão de conta, e os Termos de Uso e a Política de Privacidade no domínio do site.
 
-Astro 7 com componentes React + TypeScript, gerado como **site estático** e publicado no **Cloudflare Workers** com arquivos estáticos (o sucessor do Cloudflare Pages, que é como a Cloudflare cria os projetos novos). Os documentos legais **não** ficam aqui: quem os guarda e versiona é o backend (`../kartclub-backend`, módulo `legal`), e o Worker os repassa (ver [Termos e Política](#termos-de-uso-e-política-de-privacidade)).
+Astro 7 com componentes React + TypeScript, gerado como **site estático** e publicado no **Cloudflare Workers** com arquivos estáticos (o sucessor do Cloudflare Pages, que é como a Cloudflare cria os projetos novos). Os documentos legais **não** ficam aqui: quem os guarda e versiona é o backend (`../kartclub-backend`, no `apps/api`, módulo `legal`), e o Worker os repassa (ver [Termos e Política](#termos-de-uso-e-política-de-privacidade)).
 
 ## Páginas
 
