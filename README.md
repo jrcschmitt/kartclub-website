@@ -81,11 +81,14 @@ A configuração fica no `wrangler.jsonc`: o Worker `kartclub-website`, os arqui
 
 Cada push no `main` publica; os outros branches ganham uma versão de prévia. A CSP e os demais cabeçalhos das páginas estáticas ficam em `public/_headers`; eles não se aplicam às respostas do Worker, que levam os da API.
 
+## E-mails
+
+`suporte@kartclub.app` e `privacidade@kartclub.app` (em `src/lib/site.ts`) são endereços do **Email Routing** da Cloudflare, na zona `kartclub.app`: só recebem e encaminham para a caixa cadastrada como destino. Um endereço novo é uma regra nova em **Email Routing → Routing rules**; o catch-all fica desligado (endereços não criados são recusados). Os e-mails do app (`no-reply@kartclub.app`) saem pelo Brevo do backend: ao autenticar o domínio lá, junte o SPF dele ao que já existe (`v=spf1 include:_spf.mx.cloudflare.net include:spf.brevo.com ~all`) — nunca dois registros SPF.
+
 ## Pendências antes do lançamento
 
 Ficam em `src/lib/site.ts`; enquanto forem nulos, a página se adapta:
 
 - **Links da App Store e do Google Play**: sem eles, os botões mostram "Em breve".
-- **E-mail de suporte e e-mail de privacidade**: os mesmos dos Termos e da Política. Sem eles, `/support` e `/delete-account` não mostram endereço.
 - **Domínio**: `SITE_URL` e o `API_URL` de produção.
 - No app, trocar o endereço das páginas legais (hoje `EXPO_PUBLIC_API_URL` + caminho) pelo do site, e usar o site no `INVITE_URL`.

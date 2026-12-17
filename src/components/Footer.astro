@@ -30,6 +30,9 @@ const links = [
     <p>
       © {year} {SITE.name}. Todos os direitos reservados.
     </p>
+    <p>
+      Desenvolvido e mantido por {SITE.company.name} · CNPJ {SITE.company.cnpj}
+    </p>
   </div>
 </footer>
 
@@ -76,5 +79,7 @@ const links = [
     margin-top: 32px;
     color: var(--text-muted);
     font-size: 13px;
+    display: grid;
+    gap: 4px;
   }
 </style>
