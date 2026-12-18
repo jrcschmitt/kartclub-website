@@ -6,6 +6,9 @@
  * `/legal/<doc>/versions/<n>`) vão para a mesma rota da API, com cache na borda. Qualquer
  * outro caminho sob `/legal` — as rotas autenticadas da API, como `/legal/pending` — não é
  * repassado: segue para o site, que responde 404.
+ *
+ * Provisório: enquanto o Worker não tem a `API_URL` (a API ainda não está publicada), as
+ * páginas saem das cópias estáticas em `public/legal` (`terms.html` e `privacy.html`, a v1).
  */
 const LEGAL_PAGE = /^\/legal\/(terms|privacy)(\/versions\/[1-9]\d{0,5})?$/;
 
@@ -54,15 +57,15 @@ export async function proxyLegal(
   request: Request,
   { apiUrl, next, fetch: fetchFn = fetch }: LegalProxyOptions,
 ): Promise<Response> {
-  const upstream = legalUpstream(new URL(request.url), apiUrl ?? 'http://x');
+  const upstream = legalUpstream(new URL(request.url), apiUrl || 'http://x');
   if (!upstream) return next();
 
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return textResponse(405, 'Método não permitido.', { allow: 'GET, HEAD' });
   }
-  if (!apiUrl) {
-    return textResponse(503, 'Documento indisponível no momento.');
-  }
+  // PROVISÓRIO: sem a API publicada, as cópias estáticas de `public/legal` (a v1). Quando a
+  // API estiver no ar, apague as cópias e volte a responder 503 aqui.
+  if (!apiUrl) return next();
 
   let response: Response;
   try {

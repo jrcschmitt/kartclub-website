@@ -128,13 +128,25 @@ describe('proxyLegal', () => {
     expect(fetchFn).not.toHaveBeenCalled();
   });
 
-  it('is unavailable without the API configured', async () => {
+  it('serves the static copy without the API configured', async () => {
     const { fetchFn, next } = setup();
-    const response = await proxyLegal(
-      new Request('https://kartclub.app/legal/terms'),
-      { apiUrl: undefined, next, fetch: fetchFn },
-    );
-    expect(response.status).toBe(503);
+    await proxyLegal(new Request('https://kartclub.app/legal/terms'), {
+      apiUrl: undefined,
+      next,
+      fetch: fetchFn,
+    });
+    expect(next).toHaveBeenCalled();
+    expect(fetchFn).not.toHaveBeenCalled();
+  });
+
+  it('treats an empty API_URL as not configured', async () => {
+    const { fetchFn, next } = setup();
+    await proxyLegal(new Request('https://kartclub.app/legal/privacy'), {
+      apiUrl: '',
+      next,
+      fetch: fetchFn,
+    });
+    expect(next).toHaveBeenCalled();
     expect(fetchFn).not.toHaveBeenCalled();
   });
 

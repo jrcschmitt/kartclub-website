@@ -54,7 +54,7 @@ O Worker `worker/index.ts` (a lógica fica em `src/server/legalProxy.ts`) atende
 - Só repassa os caminhos de documento (`/legal/terms`, `/legal/privacy` e `/legal/<doc>/versions/<n>`), com `GET` e `HEAD`. Qualquer outro caminho sob `/legal`, como as rotas autenticadas `/legal/pending` e `/legal/accept`, cai na 404 do site, e outros métodos recebem 405.
 - A página vem da `API_URL` com os cabeçalhos dela (`Content-Type`, a CSP e o `Cache-Control`); cookies e cabeçalhos do servidor ficam de fora.
 - A borda da Cloudflare guarda a resposta por 5 min (404 por 1 min). Uma versão publicada aparece no site em até 5 min, ou na hora com um purge do cache.
-- Se a API não responder (rede ou 5xx), a resposta é 502, sem cache. Sem a `API_URL` configurada, é 503.
+- Se a API não responder (rede ou 5xx), a resposta é 502, sem cache. Sem a `API_URL` configurada, **provisoriamente** saem as cópias estáticas da v1 (`public/legal/terms.html` e `privacy.html`, geradas pela API local), até a API ser publicada; depois, elas são apagadas e a falta da `API_URL` volta a dar 503.
 
 ## Publicação (Cloudflare Workers)
 
@@ -78,7 +78,7 @@ A configuração fica no `wrangler.jsonc`: o Worker `kartclub-website`, os arqui
    | --------- | -------------------------------------- | -------------------------- |
    | `API_URL` | A API de onde vêm os documentos legais | `https://api.kartclub.app` |
 
-   O `keep_vars` do `wrangler.jsonc` impede que um deploy apague a variável do painel. Sem ela, `/legal/*` responde 503.
+   O `keep_vars` do `wrangler.jsonc` impede que um deploy apague a variável do painel. Sem ela, `/legal/terms` e `/legal/privacy` saem das cópias estáticas provisórias.
 
 5. **Settings → Domains & Routes → Add → Custom domain**, com o domínio do site.
 
