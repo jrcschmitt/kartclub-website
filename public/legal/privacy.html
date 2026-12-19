@@ -45,7 +45,7 @@ h2 { scroll-margin-top: 16px; }
 <main>
 <div class="brand">KARTCLUB</div>
 <h1>Política de Privacidade</h1>
-<div class="meta">Em vigor desde 17 de dezembro de 2026 · Versão 1 · <a href="#historico">Histórico</a></div>
+<div class="meta">Em vigor desde 19 de dezembro de 2026 · Versão 1 · <a href="#historico">Histórico</a></div>
 <div class="bar"></div>
 
 <div class="summary">
@@ -85,7 +85,8 @@ h2 { scroll-margin-top: 16px; }
 <li><b>Códigos de verificação</b> enviados por e-mail (confirmação de cadastro, recuperação e troca de senha), guardados na forma de <i>hash</i>, com validade curta e limite de tentativas.</li>
 <li><b>Registros de acesso</b> à aplicação (endereço IP, porta de origem, data e hora), tratados para segurança, prevenção de abusos e cumprimento do art. 15 do Marco Civil da Internet (ver item 7).</li>
 <li><b>Dados de uso necessários ao funcionamento</b>, como as corridas e os grupos que você já abriu e os pedidos que você já viu, para mostrar o que é novidade.</li>
-<li><b>Notificações dentro do App</b>: os avisos que mostramos na tela de Notificações sobre as suas corridas e os seus grupos (pedidos, aprovações, mudanças, lembretes, resultados), com o texto do aviso, a corrida ou o grupo a que se refere, quem fez a ação que o gerou (quando há) e se você já o leu. Não enviamos notificações push.</li>
+<li><b>Notificações dentro do App</b>: os avisos que mostramos na tela de Notificações sobre as suas corridas e os seus grupos (pedidos, aprovações, mudanças, lembretes, resultados), com o texto do aviso, a corrida ou o grupo a que se refere, quem fez a ação que o gerou (quando há) e se você já o leu.</li>
+<li><b>Notificações push</b>, somente se você as permitir no aparelho: guardamos o identificador de push do aparelho (um código gerado pelo sistema para entregar as notificações), ligado à sua sessão e ao sistema do aparelho (iOS ou Android). Por push enviamos os mesmos avisos da tela de Notificações e, quando uma conversa de uma corrida ou de um grupo tem mensagens que você não vê há algumas horas, um aviso de que há mensagens novas, sem o conteúdo delas. Você pode desligar as notificações push a qualquer momento nos ajustes do aparelho.</li>
 </ul>
 
 <h3>3.3. Dados guardados apenas no seu aparelho</h3>
@@ -104,7 +105,7 @@ h2 { scroll-margin-top: 16px; }
 <tr><th style="width:42%">Finalidade</th><th>Base legal (LGPD)</th></tr>
 <tr><td>Criar e manter a sua conta, autenticar o acesso, confirmar o e-mail e recuperar a senha</td><td>Execução de contrato (art. 7º, V)</td></tr>
 <tr><td>Montar o seu perfil de piloto e exibi-lo a outros usuários nas corridas e nos grupos</td><td>Execução de contrato (art. 7º, V)</td></tr>
-<tr><td>Criar, encontrar, organizar e participar de corridas e grupos; aprovar pedidos; enviar e receber mensagens; avaliar pilotos; publicar resultados; avisar você, dentro do App, do que acontece nas suas corridas e nos seus grupos</td><td>Execução de contrato (art. 7º, V)</td></tr>
+<tr><td>Criar, encontrar, organizar e participar de corridas e grupos; aprovar pedidos; enviar e receber mensagens; avaliar pilotos; publicar resultados; avisar você, dentro do App e por notificação push, do que acontece nas suas corridas e nos seus grupos</td><td>Execução de contrato (art. 7º, V)</td></tr>
 <tr><td>Mostrar corridas e kartódromos próximos a partir da sua localização</td><td>Consentimento, dado pela permissão do sistema e revogável a qualquer momento (art. 7º, I)</td></tr>
 <tr><td>Ler automaticamente a foto do relatório da corrida para montar a classificação</td><td>Execução de contrato, a pedido do admin que envia a foto (art. 7º, V), e legítimo interesse dos participantes em ver o resultado (art. 7º, IX)</td></tr>
 <tr><td>Calcular a sua média de avaliação a partir das notas de outros pilotos</td><td>Legítimo interesse (art. 7º, IX): confiança e boa convivência entre os pilotos</td></tr>
@@ -135,10 +136,12 @@ h2 { scroll-margin-top: 16px; }
 <p>Compartilhamos dados apenas com prestadores que nos ajudam a operar o App (operadores, que tratam os dados conforme as nossas instruções e sob obrigações contratuais de confidencialidade e segurança) e nas hipóteses previstas em lei:</p>
 <div class="table"><table>
 <tr><th style="width:30%">Quem</th><th>Para quê</th></tr>
-<tr><td>Provedor de infraestrutura em nuvem</td><td>Hospedagem da API e do banco de dados.</td></tr>
+<tr><td>Railway Corporation (Railway)</td><td>Hospedagem da API e do banco de dados, onde ficam os dados da sua conta, nos Estados Unidos.</td></tr>
 <tr><td>Cloudflare, Inc. (Cloudflare R2 e Workers)</td><td>Armazenamento e entrega das imagens enviadas no App e hospedagem do site kartclub.app.</td></tr>
 <tr><td>Brevo (Sendinblue SAS)</td><td>Envio dos e-mails transacionais (códigos de verificação e de recuperação de senha). Recebe o seu e-mail, o seu nome e o conteúdo da mensagem.</td></tr>
 <tr><td>Anthropic, PBC</td><td>Leitura automática, por inteligência artificial, da foto do relatório de classificação enviada pelo admin de uma corrida. Recebe somente a foto do relatório. Pelos termos comerciais da Anthropic, os dados enviados pela API não são usados para treinar os modelos dela.</td></tr>
+<tr><td>650 Industries, Inc. (Expo)</td><td>Envio das notificações push. Recebe o identificador de push do aparelho e o conteúdo do aviso (título, texto e a corrida ou o grupo a que se refere).</td></tr>
+<tr><td>Google (Firebase Cloud Messaging, no Android) e Apple (Apple Push Notification service, no iOS)</td><td>Entrega das notificações push ao aparelho, pelo serviço do próprio sistema. Recebem o identificador de push e o conteúdo do aviso.</td></tr>
 <tr><td>Google, Meta (Facebook) e Apple</td><td>Login social, apenas se você escolher entrar por eles. O tratamento por esses provedores segue as políticas deles.</td></tr>
 <tr><td>Google (Google Maps, no Android) e Apple (Apple Maps, no iOS)</td><td>Exibição de mapas e abertura de endereços no aplicativo de mapas. Esses serviços recebem a região do mapa exibida.</td></tr>
 <tr><td>Google (ML Kit, via Google Play services, no Android) e Apple (VisionKit, no iOS)</td><td>Escaneamento do relatório da corrida pela câmera, processado no próprio aparelho.</td></tr>
@@ -151,13 +154,19 @@ h2 { scroll-margin-top: 16px; }
 <li><b>Dados da conta e do perfil</b>: enquanto a conta existir.</li>
 <li><b>Conteúdo publicado</b> (corridas, grupos, mensagens, avaliações, resultados): enquanto a conta existir ou até ser apagado por você ou por um admin. Uma mensagem apagada tem o texto e a foto removidos da conversa, e fica apenas a indicação "Mensagem apagada". Corridas canceladas deixam de ser exibidas, mas o registro do cancelamento é mantido para segurança e histórico dos participantes.</li>
 <li><b>Notificações dentro do App</b>: 60 (sessenta) dias; depois disso, são apagadas automaticamente.</li>
-<li><b>Sessões</b>: expiram após 30 dias sem uso ou quando você sai da conta. <b>Códigos de verificação</b>: expiram em minutos.</li>
+<li><b>Sessões</b>: expiram após 30 dias sem uso ou quando você sai da conta. <b>Identificador de push</b>: apagado junto com a sessão a que está ligado (ao sair da conta, quando ela expira ou é encerrada) ou quando o aparelho deixa de aceitá-lo. <b>Códigos de verificação</b>: expiram em minutos.</li>
 <li><b>Registros de acesso à aplicação</b>: 6 (seis) meses, conforme o art. 15 do Marco Civil da Internet, ou por prazo maior se houver requisição de autoridade.</li>
 <li><b>Após a exclusão da conta</b>: os dados pessoais são eliminados na hora: o e-mail, a senha, os dados do perfil e as fotos que você enviou (a foto do perfil, as capas das corridas e dos grupos e as fotos das mensagens). As suas mensagens ficam como "Mensagem apagada", as corridas por acontecer que você organiza são canceladas, os grupos que você criou são excluídos e você sai das corridas e dos grupos de que participa. Para não desmontar o histórico de outros pilotos, as corridas que já aconteceram continuam a existir, e nelas você aparece apenas como "Usuário desativado", sem vínculo com você; as notas que você deu entram apenas nas médias, sem identificação. As denúncias feitas por você ou contra você são mantidas para a segurança dos usuários e a defesa de direitos. Os bloqueios feitos por você ou contra você e as suas notificações são excluídos. Podemos manter dados pelo tempo necessário para cumprir obrigações legais ou exercer direitos (art. 16 da LGPD).</li>
 </ul>
 
 <h2 id="secao-8">8. Transferência internacional</h2>
-<p>Alguns operadores listados no item 6 armazenam ou processam dados fora do Brasil, principalmente nos Estados Unidos e na União Europeia. Essas transferências são feitas com base no art. 33 da LGPD e na regulamentação da Autoridade Nacional de Proteção de Dados (ANPD), com cláusulas contratuais e garantias de proteção compatíveis com a lei brasileira.</p>
+<p>Os dados da sua conta são armazenados fora do Brasil: a API e o banco de dados ficam nos <b>Estados Unidos</b> (Railway). Outros operadores listados no item 6 também tratam dados no exterior:</p>
+<ul>
+<li><b>Estados Unidos</b>: Railway (hospedagem e banco de dados), Anthropic (leitura do relatório da corrida), Expo (envio das notificações push), Google e Apple (entrega das notificações push, login social e mapas) e Meta (login social).</li>
+<li><b>União Europeia</b>: Brevo (envio dos e-mails).</li>
+<li><b>Rede global</b>: Cloudflare, que armazena as imagens e as entrega a partir do servidor mais próximo de quem as acessa.</li>
+</ul>
+<p>Essas transferências são necessárias para prestar o serviço que você contratou ao criar a conta (art. 33, IX, combinado com o art. 7º, V, da LGPD) e, quando aplicável, são amparadas por cláusulas contratuais e garantias de proteção previstas na regulamentação da Autoridade Nacional de Proteção de Dados (ANPD), compatíveis com a lei brasileira. Exigimos dos operadores medidas de segurança adequadas (ver item 9), e você pode pedir mais informações sobre as transferências pelo canal de privacidade.</p>
 
 <h2 id="secao-9">9. Como protegemos os dados</h2>
 <ul>
@@ -199,7 +208,7 @@ h2 { scroll-margin-top: 16px; }
 Rua Dom José de Barros, 51, sala 73 I, República, São Paulo/SP, CEP 01038-100<br>
 Privacidade e encarregado de dados: <a href="mailto:privacidade@kartclub.app">privacidade@kartclub.app</a><br>
 Atendimento geral: <a href="mailto:suporte@kartclub.app">suporte@kartclub.app</a></p>
-<nav class="history" id="historico" aria-label="Histórico de versões"><p>Histórico de versões</p><ul><li><b>Versão 1</b> · Em vigor desde 17 de dezembro de 2026<span class="change">Primeira versão.</span></li></ul></nav>
+<nav class="history" id="historico" aria-label="Histórico de versões"><p>Histórico de versões</p><ul><li><b>Versão 1</b> · Em vigor desde 19 de dezembro de 2026<span class="change">Primeira versão.</span></li></ul></nav>
 </main>
 </body>
 </html>
